@@ -1,0 +1,114 @@
+.achievements {
+  position: relative;
+  background: var(--bg-pure-black);
+  color: var(--text-light);
+  padding-block: var(--section-pad);
+}
+
+.awards-list {
+  border-top: 1px solid var(--line-light-strong);
+}
+
+.award-row {
+  border-bottom: 1px solid var(--line-light);
+  transition: background-color 0.28s ease;
+}
+
+.award-row.is-open {
+  background: rgba(242, 239, 233, 0.035);
+}
+
+.award-trigger {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 48px 140px minmax(0, 1fr) auto 40px;
+  align-items: center;
+  gap: 1.25rem;
+  padding: clamp(1.25rem, 2.6vw, 1.85rem) 0.5rem;
+  text-align: left;
+  transition: padding-left 0.35s var(--ease-expo);
+}
+
+.award-trigger:hover {
+  padding-left: 1rem;
+}
+
+.award-index {
+  color: var(--text-dim);
+  font-size: 0.72rem;
+}
+
+.award-cat {
+  color: var(--text-muted);
+  font-size: 0.64rem;
+}
+
+.award-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.8vw, 3.4rem);
+  font-weight: 900;
+  line-height: 0.88;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.award-badge {
+  padding: 0.3rem 0.68rem;
+  border: 1px solid var(--line-light);
+  color: var(--text-muted);
+  font-size: 0.6rem;
+  white-space: nowrap;
+}
+
+.award-toggle {
+  display: grid;
+  place-items: center;
+  color: var(--text-muted);
+}
+
+.award-panel-wrap {
+  overflow: hidden;
+}
+
+.award-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0 1rem 1.85rem calc(48px + 140px + 3rem);
+}
+
+.award-panel__copy {
+  max-width: 58ch;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.award-summary {
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--text-light);
+  line-height: 1.5;
+}
+
+.award-detail {
+  font-size: 0.94rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .award-trigger {
+    grid-template-columns: 36px 1fr 32px;
+    gap: 0.75rem;
+  }
+  .award-cat,
+  .award-badge {
+    display: none;
+  }
+  .award-panel {
+    padding: 0 0.75rem 1.5rem 2.75rem;
+  }
+}

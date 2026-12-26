@@ -1,0 +1,140 @@
+.beyond {
+  position: relative;
+  background: var(--bg-paper);
+  color: var(--text-ink);
+  padding: var(--section-pad) 0;
+  border-top: 1px solid var(--line-dark);
+}
+
+.beyond-serif {
+  color: var(--accent-orange);
+  font-size: 1.05em;
+}
+
+.beyond-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 2px solid var(--text-ink);
+  border-left: 1px solid var(--line-dark);
+}
+
+.beyond-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.2rem;
+  min-height: 290px;
+  padding: clamp(1.5rem, 3vw, 2.2rem);
+  border-right: 1px solid var(--line-dark);
+  border-bottom: 1px solid var(--line-dark);
+  background: var(--bg-paper);
+  overflow: hidden;
+  transition:
+    background-color 0.35s var(--ease-expo),
+    color 0.35s var(--ease-expo),
+    transform 0.35s var(--ease-expo);
+}
+
+.beyond-card:hover {
+  background: var(--text-ink);
+  color: var(--bg-paper);
+}
+
+.beyond-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.beyond-card__idx {
+  color: var(--text-ink-muted);
+  transition: color 0.3s ease;
+}
+
+.beyond-card:hover .beyond-card__idx {
+  color: var(--card-accent);
+}
+
+.beyond-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line-dark-strong);
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.35s var(--ease-expo);
+}
+
+.beyond-card:hover .beyond-card__icon {
+  background: var(--card-accent);
+  border-color: var(--card-accent);
+  color: var(--text-ink);
+  transform: rotate(-6deg) scale(1.06);
+}
+
+.beyond-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.beyond-card__title {
+  font-size: clamp(2rem, 3.2vw, 2.85rem);
+  line-height: 0.88;
+}
+
+.beyond-card__tagline {
+  font-size: 0.68rem;
+  color: var(--accent-orange);
+}
+
+.beyond-card:hover .beyond-card__tagline {
+  color: var(--card-accent);
+}
+
+.beyond-card__story {
+  font-size: 0.94rem;
+  line-height: 1.56;
+  color: var(--text-ink-muted);
+  transition: color 0.3s ease;
+}
+
+.beyond-card:hover .beyond-card__story {
+  color: rgba(242, 239, 233, 0.78);
+}
+
+.beyond-card__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: var(--card-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease-expo);
+}
+
+.beyond-card:hover .beyond-card__bar {
+  transform: scaleX(1);
+}
+
+@media (max-width: 1024px) {
+  .beyond-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .beyond-grid {
+    grid-template-columns: 1fr;
+  }
+  .beyond-card {
+    min-height: 230px;
+  }
+}
